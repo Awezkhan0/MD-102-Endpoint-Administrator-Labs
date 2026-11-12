@@ -2,3 +2,4 @@
 
 - [Lab 01 – Entra Join and Dynamic Groups](Lab-01-Entra-Join-and-Dynamic-Groups/)
 - [Lab 02 – Compliance Policies](Lab-02-Compliance-Policies/)
+- [Lab 03 – Configuration Profiles](Lab-03-Configuration-Profiles/)
