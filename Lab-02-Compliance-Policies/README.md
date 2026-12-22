@@ -1,29 +1,101 @@
-# Lab 02 · Device compliance
+# Lab 02 — Device Compliance Policies
 
-I created separate compliance policies for Windows, iOS and Android Enterprise. On Windows, the drive reported 100% encryption with protection off.
+> Creating Windows, iOS and Android compliance policies and checking why BitLocker showed 100% encryption with protection off.
 
-## Windows policy
+## What is this project?
 
-I assigned `cp-win` to my dynamic Windows group, `dyn-win`. I required BitLocker, set the minimum OS build to `10.0.22631.0` and chose to mark devices noncompliant immediately.
+I set up three policies in Intune. I wanted Windows PCs to have BitLocker protection, and I wanted to block jailbroken iPhones and rooted Android devices. The surprise came when I checked the drive on the Windows PC.
 
-![Windows compliance settings with BitLocker required and a minimum OS version](screenshots/03-cp-win-bitlocker-min-os.png)
+## The Architecture
 
-## Checking the drive
-
-I ran `manage-bde -status C:` on the lab PC. Three lines stood out.
-
-```text
-Percentage Encrypted: 100.0%
-Protection Status:    Protection Off
-Key Protectors:       None Found
+```
+                     Microsoft Intune
+                            │
+         ┌──────────────────┼──────────────────┐
+      Windows            iOS/iPadOS     Android Enterprise
+      cp-win             cp-ios          cp-android
+      BitLocker          Jailbreak       Root detection
+      Minimum build      check           Work profile
 ```
 
-If I’d stopped at the percentage, I’d have missed the problem. The drive was encrypted, but protection was off. I’d want to see protection enabled and check the next Intune compliance report before calling this resolved.
+## What I Used
 
-## Mobile devices
-
-For iOS I blocked jailbroken devices. For Android Enterprise I chose the personally owned work profile and blocked rooted devices. I checked that all three policies appeared in Intune. I didn’t capture a compliance result from a physical phone.
+- **Intune admin centre** — Devices → Compliance
+- **Entra ID** — the dynamic Windows group from [Lab 01](../Lab-01-Entra-Join-and-Dynamic-Groups/)
+- **Windows 11** — Command Prompt and `manage-bde`
 
 ---
 
-[All labs](../) · [Screenshots](screenshots/) · [Next lab: Windows configuration profiles](../Lab-03-Configuration-Profiles/)
+## Part 1 — Choosing a platform
+
+### Available platforms when creating a compliance policy
+
+![Available platforms when creating a compliance policy](screenshots/01-platform-list-no-all-platforms.png)
+
+I started with Windows. I then created separate policies for iOS and Android, since each platform had different device health checks.
+
+## Part 2 — Building the Windows policy
+
+I named the policy `cp-win` and chose **Windows 10/11 compliance policy**.
+
+### Requiring BitLocker and setting the minimum OS version
+
+![Requiring BitLocker and setting the minimum OS version](screenshots/03-cp-win-bitlocker-min-os.png)
+
+I used `10.0.22631.0` as the minimum build for this test. Under **Device Health**, I set BitLocker to **Require**.
+
+### Marking a device noncompliant immediately
+
+![Marking a device noncompliant immediately](screenshots/04-actions-for-noncompliance.png)
+
+I left the action set to **Immediately** and assigned the policy to `dyn-win`. I then checked the drive on the PC to see what Intune would be evaluating.
+
+---
+
+## Part 3 — Checking BitLocker on the PC
+
+```cmd
+manage-bde -status C:
+```
+
+### BitLocker status on the Windows lab machine
+
+![BitLocker status on the Windows lab machine](screenshots/05-manage-bde-encrypted-protection-off.png)
+
+Three lines in the output tell the story.
+
+| Field | Result |
+| --- | --- |
+| Percentage Encrypted | 100.0% |
+| Protection Status | Protection Off |
+| Key Protectors | None Found |
+
+The drive was fully encrypted, but protection was off and there were no key protectors listed. If I'd checked only the percentage, I'd have missed both of those details. I didn't record a follow-up compliance result after this check.
+
+---
+
+## Part 4 — Comparing the mobile policies
+
+For iOS I set **Jailbroken devices** to **Block**. On Android I first had to decide which type of enrolment I wanted to test.
+
+### Creating cp-android for a personally owned device
+
+![Creating cp-android for a personally owned device](screenshots/10-cp-android-basics.png)
+
+I chose **Personally-owned work profile** in Android Enterprise. This gave me a separate set of compliance options for a personal phone used for work.
+
+### Blocking rooted Android devices
+
+![Blocking rooted Android devices](screenshots/11-cp-android-rooted-play-integrity.png)
+
+I set **Rooted devices** to **Block** and left the Google Play integrity checks shown here unconfigured. That kept the test focused on root detection.
+
+---
+
+## What I Learned
+
+Setting BitLocker to **Require** gave me a compliance check. I still had to look at the PC to see why protection was off. I also set up the two mobile policies in Intune, though I haven't tested them on physical phones in this walkthrough.
+
+---
+
+[All labs](../) · [All screenshots](screenshots/) · [Next lab — Device Configuration Profiles](../Lab-03-Configuration-Profiles/)

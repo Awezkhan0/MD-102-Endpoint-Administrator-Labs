@@ -1,16 +1,27 @@
 # MD-102 Endpoint Administrator Labs
 
-I used a personal Microsoft Intune and Entra ID lab to practise managing Windows and mobile devices. I kept screenshots as I went, including the checks I ran on the PC when the portal only told part of the story.
+I used my own Microsoft Intune and Entra ID lab to practise managing Windows and mobile devices. Each walkthrough includes the settings I chose, screenshots from the lab and what I found when I checked the results.
 
-For a quick look, start with [the BitLocker check](Lab-02-Compliance-Policies/) or [the Edge startup test](Lab-03-Configuration-Profiles/).
+### [Lab 01 — Entra Join & Dynamic Device Groups](Lab-01-Entra-Join-and-Dynamic-Groups/)
 
-## Lab notes
+Joining a Windows PC to Microsoft Entra ID and checking which devices a dynamic group picks up.
 
-| Lab | What I checked |
-| --- | --- |
-| [01 · Entra join and dynamic groups](Lab-01-Entra-Join-and-Dynamic-Groups/) | Why did one Windows device match my group rule and the other fail? |
-| [02 · Device compliance](Lab-02-Compliance-Policies/) | How could a fully encrypted drive still have BitLocker protection off? |
-| [03 · Windows configuration profiles](Lab-03-Configuration-Profiles/) | Did the Edge startup policy actually reach the PC? |
-| [04 · Windows Update rings](Lab-04-Windows-Updates/) | What happened when I paused quality updates on a pilot ring? |
-| [05 · Defender and device clean-up](Lab-05-Endpoint-Security-and-Cleanup/) | How did I verify a Defender change on the device? |
-| [06 · App deployment and protection](Lab-06-Apps-and-App-Protection/) | How did I check Visio installation and restrict where Android apps could save work files? |
+### [Lab 02 — Device Compliance Policies](Lab-02-Compliance-Policies/)
+
+Creating Windows, iOS and Android compliance policies and checking why BitLocker showed 100% encryption with protection off.
+
+### [Lab 03 — Device Configuration Profiles](Lab-03-Configuration-Profiles/)
+
+Setting a startup page in Microsoft Edge and checking Delivery Optimization on a Windows 11 PC.
+
+### [Lab 04 — Windows Update Rings](Lab-04-Windows-Updates/)
+
+Setting deadlines for a pilot group, checking the policies on Windows and pausing quality updates independently.
+
+### [Lab 05 — Endpoint Security & Device Clean-up](Lab-05-Endpoint-Security-and-Cleanup/)
+
+Checking Defender quarantine settings in PowerShell, tracing a security intelligence update and reviewing stale device records.
+
+### [Lab 06 — Application Deployment & App Protection](Lab-06-Apps-and-App-Protection/)
+
+Deploying Visio to a Windows PC and setting up an Android policy to control where work files can be saved.
