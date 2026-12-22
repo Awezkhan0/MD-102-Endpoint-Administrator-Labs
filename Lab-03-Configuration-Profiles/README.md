@@ -4,7 +4,11 @@
 
 ## What is this project?
 
-I wanted to see how a change in Intune appeared on the PC. I started with something I could see every time I opened Edge, then tried a background setting that I had to check with PowerShell.
+I used Microsoft Intune to set up two configuration profiles and checked that both applied to my Windows 11 PC.
+
+The first profile set Microsoft Edge to open Microsoft Learn on startup. I reopened Edge and checked `edge://policy` to see which settings were in effect.
+
+The second configured Delivery Optimization so PCs on the same network could share parts of Windows updates. I used PowerShell to confirm the PC was set to LAN mode.
 
 ## The Architecture
 
